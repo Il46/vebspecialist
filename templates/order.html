@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Заявка на услугу — Домашка{% endblock %}
+{% block content %}
+<section class="order-section">
+  <div class="container order-layout">
+    <div class="order-intro">
+      <a class="back-link" href="{{ url_for('index') }}">← На главную</a>
+      <div class="eyebrow"><span class="eyebrow-line"></span> Один шаг до порядка</div>
+      <h1>Давайте решим<br><span>домашние дела.</span></h1>
+      <p>Оставьте контакты — мы подберём подходящего специалиста и поможем с заказом.</p>
+      <div class="order-promise"><span>✓</span> Без скрытых комиссий</div>
+      <div class="order-promise"><span>✓</span> Только проверенные специалисты</div>
+      <div class="order-promise"><span>✓</span> Поддержка на каждом этапе</div>
+    </div>
+    <form class="order-form" method="post" action="{{ url_for('order', specialist=specialist.id if specialist else None) }}">
+      <div class="form-heading"><span class="form-step">ЗАЯВКА · 01</span><h2>Расскажите, что нужно</h2><p>Мы свяжемся с вами, чтобы уточнить детали.</p></div>
+      {% if errors %}<div class="form-errors" role="alert"><strong>Проверьте форму:</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+      {% if specialist %}<div class="selected-specialist"><span class="selected-avatar avatar-{{ specialist.avatar_color }}">{{ specialist.initials }}</span><span><small>Вы выбрали специалиста</small><strong>{{ specialist.name }} · {{ specialist.specialty }}</strong></span></div>{% endif %}
+      <label class="field-label" for="service">Какая услуга нужна?</label>
+      <select class="form-control" id="service" name="category" required>
+        <option value="">Выберите услугу</option>
+        {% for service in services %}<option value="{{ service.slug }}" {% if selected_service and selected_service.slug == service.slug %}selected{% endif %}>{{ service.name }}</option>{% endfor %}
+      </select>
+      <div class="form-row">
+        <div><label class="field-label" for="name">Ваше имя</label><input class="form-control" id="name" name="name" value="{{ form.get('name', '') }}" placeholder="Например, Анна" autocomplete="name" required></div>
+        <div><label class="field-label" for="phone">Телефон</label><input class="form-control" id="phone" name="phone" type="tel" value="{{ form.get('phone', '') }}" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></div>
+      </div>
+      <label class="field-label" for="address">Адрес</label>
+      <input class="form-control" id="address" name="address" value="{{ form.get('address', '') }}" placeholder="Улица, дом, квартира" autocomplete="street-address" required>
+      <div class="form-row">
+        <div><label class="field-label" for="visit_date">Удобная дата</label><input class="form-control" id="visit_date" name="visit_date" type="date" min="{{ today }}" value="{{ form.get('visit_date', '') }}" required></div>
+        <div><label class="field-label" for="preferred_time">Время (необязательно)</label><input class="form-control" id="preferred_time" name="preferred_time" type="time" value="{{ form.get('preferred_time', '') }}"></div>
+      </div>
+      <label class="field-label" for="comment">Комментарий <span class="optional">(необязательно)</span></label>
+      <textarea class="form-control form-textarea" id="comment" name="comment" rows="3" placeholder="Например, что именно нужно сделать">{{ form.get('comment', '') }}</textarea>
+      <button class="button button-green submit-button" type="submit">Отправить заявку <span>→</span></button>
+      <p class="form-privacy">Нажимая кнопку, вы соглашаетесь на обработку данных для связи по заявке.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

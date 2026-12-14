@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Заявка отправлена — Домашка{% endblock %}
+{% block content %}
+<section class="success-section">
+  <div class="success-card">
+    <div class="success-icon">✓</div>
+    <div class="eyebrow"><span class="eyebrow-line"></span> Всё получилось</div>
+    <h1>Заявка уже<br><span>у нас!</span></h1>
+    <p>Мы свяжемся с вами, чтобы обсудить услугу «{{ order.service }}» на {{ order.visit_date }}.</p>
+    <div class="order-number">Номер заявки <strong>№ {{ order.id }}</strong></div>
+    <a class="button button-dark" href="{{ url_for('index') }}">Вернуться на главную <span>→</span></a>
+  </div>
+</section>
+{% endblock %}

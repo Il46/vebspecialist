@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>{% block title %}Домашка — помощь рядом{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">д</span> домашка<span class="brand-dot">.</span></a>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <a href="{{ url_for('index') }}#services">Услуги</a>
+        <a href="{{ url_for('index') }}#specialists">Специалисты</a>
+        <a href="{{ url_for('index') }}#how-it-works">Как это работает</a>
+      </nav>
+      <a class="header-phone" href="tel:+78005553535"><span class="phone-dot"></span> 8 800 555-35-35</a>
+      <a class="button button-dark header-cta" href="{{ url_for('order') }}">Оставить заявку <span>↗</span></a>
+      <a class="mobile-cta" href="{{ url_for('order') }}" aria-label="Оставить заявку">↗</a>
+    </div>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark">д</span> домашка<span class="brand-dot">.</span></a>
+      <p>Хорошие люди для вашего дома.</p>
+      <span>© 2025 Домашка</span>
+    </div>
+  </footer>
+</body>
+</html>

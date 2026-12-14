@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Домашка — специалисты для вашего дома{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> Ваш дом в хороших руках</div>
+      <h1>Помощь по дому.<br><span>Без лишних хлопот.</span></h1>
+      <p class="hero-description">Находите проверенных специалистов для любых задач. Быстро, честно и с заботой о вашем доме.</p>
+      <form class="search-box" action="{{ url_for('index') }}" method="get">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" name="q" value="{{ query }}" placeholder="Какую услугу вы ищете?" aria-label="Поиск услуги или специалиста">
+        <button class="button button-green" type="submit">Найти мастера <span>→</span></button>
+      </form>
+      <div class="hero-trust"><div class="trust-avatars"><span>АП</span><span>СВ</span><span>МС</span><span>+</span></div><p><strong>4.9 из 5</strong><br>на основе 2 400+ отзывов</p></div>
+    </div>
+    <div class="hero-art" aria-label="Иллюстрация уютного дома">
+      <div class="art-sun"></div>
+      <div class="art-window"><span></span><span></span><span></span><span></span></div>
+      <div class="art-shelf"><div class="plant"><i></i><i></i><i></i><b></b></div><div class="vase"></div><div class="book-stack"></div></div>
+      <div class="art-sofa"><div class="sofa-back"></div><div class="sofa-seat"></div><div class="sofa-arm left"></div><div class="sofa-arm right"></div><div class="sofa-leg one"></div><div class="sofa-leg two"></div><div class="pillow"></div></div>
+      <div class="art-rug"></div>
+      <div class="floating-note"><span class="note-check">✓</span><span><strong>Всё будет хорошо</strong><small>Проверено Домашкой</small></span></div>
+      <div class="art-floor"></div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section section-pad" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> Чем поможем</div><h2>Что нужно вашему дому?</h2></div>
+      <a class="text-link" href="#specialists">Все услуги <span>→</span></a>
+    </div>
+    <div class="service-grid">
+      {% for service in services %}
+      <a class="service-card {% if selected_category == service.slug %}service-selected{% endif %}" href="{{ url_for('index', category=service.slug) }}">
+        <span class="service-icon icon-{{ service.slug }}">{{ service.icon }}</span>
+        <span class="service-name">{{ service.name }}</span>
+        <span class="service-arrow">↗</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="specialists-section section-pad" id="specialists">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> Проверенные люди</div><h2>{% if query %}Результаты поиска{% elif selected_category %}Специалисты: {{ services|selectattr('slug', 'equalto', selected_category)|map(attribute='name')|first }}{% else %}Мастера, которым доверяют{% endif %}</h2></div>
+      {% if selected_category or query %}<a class="text-link" href="{{ url_for('index') }}">Сбросить фильтр <span>×</span></a>{% else %}<span class="section-caption">Те, кто делает ваш день легче</span>{% endif %}
+    </div>
+    {% if specialists %}
+    <div class="specialist-grid">
+      {% for person in specialists %}
+      <article class="specialist-card">
+        <div class="specialist-photo avatar-{{ person.avatar_color }}"><div class="avatar-portrait">{{ person.initials }}</div><span class="verified-badge" title="Проверенный специалист">✓</span><span class="favorite" aria-label="Избранное">♡</span></div>
+        <div class="specialist-content">
+          <div class="specialist-topline"><span class="specialty">{{ person.specialty }}</span><span class="rating">★ {{ "%.1f"|format(person.rating) }} <small>({{ person.review_count }})</small></span></div>
+          <h3>{{ person.name }}</h3>
+          <p class="specialist-tagline">{{ person.tagline }}</p>
+          <div class="specialist-bottom"><div><strong>от {{ "{:,}".format(person.price).replace(",", " ") }} ₽</strong><small>за услугу</small></div><a class="button button-outline" href="{{ url_for('order', specialist=person.id) }}">Выбрать <span>→</span></a></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><span>⌕</span><h3>Пока никого не нашли</h3><p>Попробуйте другой запрос или посмотрите всех специалистов.</p><a class="button button-dark" href="{{ url_for('index') }}">Все специалисты</a></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="how-section section-pad" id="how-it-works">
+  <div class="container how-layout">
+    <div class="how-intro"><div class="eyebrow"><span class="eyebrow-line"></span> Просто и спокойно</div><h2>Домашние дела?<br><span>Уже решены.</span></h2><p>Мы сделали заказ услуги таким же простым, как чашка кофе. Всего три шага — и можно выдохнуть.</p><a class="button button-dark" href="{{ url_for('order') }}">Найти своего мастера <span>↗</span></a></div>
+    <div class="steps">
+      <div class="step"><span class="step-number">01</span><div><h3>Выберите услугу</h3><p>Найдите нужную категорию или конкретного специалиста.</p></div><span class="step-icon">⌕</span></div>
+      <div class="step"><span class="step-number">02</span><div><h3>Оставьте заявку</h3><p>Расскажите, что нужно сделать, и выберите удобное время.</p></div><span class="step-icon">↗</span></div>
+      <div class="step"><span class="step-number">03</span><div><h3>Наслаждайтесь результатом</h3><p>Мастер приедет вовремя, а вы сможете заняться важным.</p></div><span class="step-icon">♡</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
